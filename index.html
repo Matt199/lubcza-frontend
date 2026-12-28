@@ -80,8 +80,16 @@
             <option value="Wyjazd w teren" data-price="100">Wyjazd w teren — 100 zł</option>
           </select>
         </label>
+        <fieldset class="full">
+          <legend>Instruktor</legend>
+          <div class="slots slots-2">
+            <label class="slot"><input type="radio" name="Instruktor" value="Wiola" required><span>Wiola</span></label>
+            <label class="slot"><input type="radio" name="Instruktor" value="Iza" required><span>Iza</span></label>
+          </div>
+        </fieldset>
         <label class="full">Data
-          <input type="date" name="Data" id="booking-date" min="2027-01-01" required>
+          <input type="date" name="Data" id="booking-date" min="2027-01-01" aria-describedby="date-error" required>
+          <span class="field-error" id="date-error" role="alert"></span>
         </label>
         <fieldset class="full">
           <legend>Godzina</legend>
@@ -123,13 +131,17 @@
           <input type="text" name="name" autocomplete="name" maxlength="80" required>
         </label>
         <label>Telefon do potwierdzenia SMS
-          <input type="tel" name="Telefon" id="booking-phone" autocomplete="tel" placeholder="600 100 200" pattern="\s*(?:(?:\+|00)?48[\s\-]*)?(?:45|5[0137]|6[069]|7[2389]|88)(?:[\s\-]*[0-9]){7}\s*" title="Podaj polski numer komórkowy, np. 600 100 200" required>
+          <input type="tel" name="Telefon" id="booking-phone" autocomplete="tel" placeholder="600 100 200" pattern="\s*(?:(?:\+|00)?48[\s\-]*)?(?:45|5[0137]|6[069]|7[2389]|88)(?:[\s\-]*[0-9]){7}\s*" title="Podaj polski numer komórkowy, np. 600 100 200" aria-describedby="phone-error" required>
+          <span class="field-error" id="phone-error" role="alert"></span>
         </label>
+
+        <label class="full consent"><input type="checkbox" name="Polityka prywatności" value="potwierdzona" required><span>Potwierdzam zapoznanie się z <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">polityką prywatności</a>.</span></label>
 
         <p class="full booking-price">Cena: <output id="booking-price" for="booking-ride">—</output></p>
         <button type="submit" class="btn btn-primary full">Wyślij rezerwację</button>
+        <p class="full booking-hint" id="booking-hint" hidden>Wypełnij wszystkie pola, aby wysłać rezerwację.</p>
         <p class="full booking-status" id="booking-status" role="status"></p>
-        <p class="full booking-note">Danych użyjemy tylko do obsługi rezerwacji. Zgłoszenie przekazuje nam e-mailem usługa Web3Forms.</p>
+        <p class="full booking-note">Administratorem danych jest EasySoft Mateusz Kopacz. Danych użyjemy do obsługi rezerwacji, a zgłoszenie przekazuje nam e-mailem usługa Web3Forms. Masz prawo m.in. dostępu do danych, ich poprawienia i usunięcia. Szczegóły znajdziesz w polityce prywatności.</p>
       </form>
     </div>
   </section>
@@ -163,7 +175,7 @@
         </ul>
       </div>
     </div>
-    <div class="copy">© 2026 Ośrodek Jeździecki Lubcza. Wszystkie prawa zastrzeżone.</div>
+    <div class="copy">© 2026 Ośrodek Jeździecki Lubcza. Wszystkie prawa zastrzeżone. <a href="polityka-prywatnosci.html">Polityka prywatności</a></div>
   </div>
 </footer>
 
