@@ -59,6 +59,81 @@
     </div>
   </section>
 
+  <section class="booking" id="rezerwacja">
+    <div class="wrap">
+      <h2 class="eyebrow">REZERWACJA JAZDY</h2>
+      <p class="booking-intro">Wybierz jazdę i dogodny termin. Rezerwacja jest ważna dopiero po potwierdzeniu, które wyślemy SMS-em.</p>
+      <form id="booking-form" class="form" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Klucz z https://web3forms.com (jest publiczny, może być w kodzie strony) -->
+        <input type="hidden" name="access_key" value="4a4ed00c-22fa-4b87-9b50-1144f84e3c5d">
+        <input type="hidden" name="subject" value="Nowa rezerwacja jazdy">
+        <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label class="full">Rodzaj jazdy
+          <select name="Jazda" id="booking-ride" required>
+            <option value="">Wybierz jazdę</option>
+            <option value="Oprowadzanka" data-price="30">Oprowadzanka — 30 zł</option>
+            <option value="Lonża" data-price="50">Lonża — 50 zł</option>
+            <option value="Jazda grupowa" data-price="90">Jazda grupowa — 90 zł</option>
+            <option value="Jazda indywidualna: trening skokowy" data-price="130">Jazda indywidualna: trening skokowy — 130 zł</option>
+            <option value="Jazda indywidualna: trening dosiadowy" data-price="130">Jazda indywidualna: trening dosiadowy — 130 zł</option>
+            <option value="Wyjazd w teren" data-price="100">Wyjazd w teren — 100 zł</option>
+          </select>
+        </label>
+        <label class="full">Data
+          <input type="date" name="Data" id="booking-date" min="2027-01-01" required>
+        </label>
+        <fieldset class="full">
+          <legend>Godzina</legend>
+          <p class="slots-title">Rano</p>
+          <div class="slots">
+            <label class="slot"><input type="radio" name="Godzina" value="8:00" required><span>8:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="8:30" required><span>8:30</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="9:00" required><span>9:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="9:30" required><span>9:30</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="10:00" required><span>10:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="10:30" required><span>10:30</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="11:00" required><span>11:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="11:30" required><span>11:30</span></label>
+          </div>
+          <p class="slots-title">Po południu</p>
+          <div class="slots">
+            <label class="slot"><input type="radio" name="Godzina" value="12:00" required><span>12:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="12:30" required><span>12:30</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="13:00" required><span>13:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="13:30" required><span>13:30</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="14:00" required><span>14:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="14:30" required><span>14:30</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="15:00" required><span>15:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="15:30" required><span>15:30</span></label>
+          </div>
+          <p class="slots-title">Wieczorem</p>
+          <div class="slots">
+            <label class="slot"><input type="radio" name="Godzina" value="16:00" required><span>16:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="16:30" required><span>16:30</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="17:00" required><span>17:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="17:30" required><span>17:30</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="18:00" required><span>18:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="18:30" required><span>18:30</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="19:00" required><span>19:00</span></label>
+            <label class="slot"><input type="radio" name="Godzina" value="19:30" required><span>19:30</span></label>
+          </div>
+        </fieldset>
+        <label>Imię i nazwisko
+          <input type="text" name="name" autocomplete="name" maxlength="80" required>
+        </label>
+        <label>Telefon do potwierdzenia SMS
+          <input type="tel" name="Telefon" id="booking-phone" autocomplete="tel" placeholder="600 100 200" pattern="\s*(?:(?:\+|00)?48[\s\-]*)?(?:45|5[0137]|6[069]|7[2389]|88)(?:[\s\-]*[0-9]){7}\s*" title="Podaj polski numer komórkowy, np. 600 100 200" required>
+        </label>
+
+        <p class="full booking-price">Cena: <output id="booking-price" for="booking-ride">—</output></p>
+        <button type="submit" class="btn btn-primary full">Wyślij rezerwację</button>
+        <p class="full booking-status" id="booking-status" role="status"></p>
+        <p class="full booking-note">Danych użyjemy tylko do obsługi rezerwacji. Zgłoszenie przekazuje nam e-mailem usługa Web3Forms.</p>
+      </form>
+    </div>
+  </section>
+
   <section class="events">
     <div class="wrap">
       <span class="eyebrow">WYDARZENIA OKOLICZNOŚCIOWE</span>
